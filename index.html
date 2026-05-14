@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Recetas Jessi</title>
+
+  <!-- ICONOS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f5f5f5;
+      color:#222;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      width:100%;
+      background:white;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 8%;
+      position:fixed;
+      top:0;
+      z-index:1000;
+      box-shadow:0 2px 10px rgba(0,0,0,.1);
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:bold;
+      color:#ff6b00;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:#222;
+      font-weight:bold;
+      transition:.3s;
+    }
+
+    .nav-links a:hover{
+      color:#ff6b00;
+    }
+
+    .search-icon{
+      font-size:22px;
+      cursor:pointer;
+      transition:.3s;
+    }
+
+    .search-icon:hover{
+      color:#ff6b00;
+      transform:scale(1.1);
+    }
+
+    /* HERO */
+
+    .hero{
+      width:100%;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      background:
+      linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)),
+      url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1600&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      padding:40px;
+    }
+
+    .hero-content{
+      color:white;
+      max-width:700px;
+      animation:fadeIn 1.5s ease;
+    }
+
+    .hero-content h1{
+      font-size:60px;
+      margin-bottom:20px;
+    }
+
+    .hero-content p{
+      font-size:22px;
+      margin-bottom:30px;
+      line-height:1.5;
+    }
+
+    .hero-content button{
+      padding:15px 35px;
+      border:none;
+      background:#ff6b00;
+      color:white;
+      font-size:18px;
+      border-radius:10px;
+      cursor:pointer;
+      transition:.3s;
+    }
+
+    .hero-content button:hover{
+      background:#ff8c33;
+      transform:scale(1.05);
+    }
+
+    /* RECETAS */
+
+    .section{
+      padding:100px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:40px;
+      margin-bottom:50px;
+      color:#ff6b00;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:white;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 5px 15px rgba(0,0,0,.1);
+      transition:.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+    }
+
+    .card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:20px;
+    }
+
+    .card-content h3{
+      margin-bottom:10px;
+    }
+
+    .card-content p{
+      color:#555;
+      line-height:1.5;
+      margin-bottom:20px;
+    }
+
+    .card-content button{
+      padding:10px 20px;
+      border:none;
+      background:#ff6b00;
+      color:white;
+      border-radius:8px;
+      cursor:pointer;
+      transition:.3s;
+    }
+
+    .card-content button:hover{
+      background:#ff8c33;
+    }
+
+    /* FAQ */
+
+    .faq{
+      max-width:900px;
+      margin:auto;
+    }
+
+    .faq-item{
+      background:white;
+      padding:20px;
+      margin-bottom:20px;
+      border-radius:15px;
+      box-shadow:0 2px 10px rgba(0,0,0,.1);
+    }
+
+    .faq-item h3{
+      margin-bottom:10px;
+      color:#ff6b00;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#111;
+      color:white;
+      text-align:center;
+      padding:30px;
+      margin-top:50px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px){
+
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .hero-content h1{
+        font-size:40px;
+      }
+
+      .hero-content p{
+        font-size:18px;
+      }
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+    /* RULETA */
+
+.roulette-container{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:30px;
+}
+
+.roulette{
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#ff6b00,#ffb347);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:90px;
+  color:white;
+  box-shadow:0 10px 25px rgba(0,0,0,.2);
+  transition:transform 4s cubic-bezier(.17,.67,.18,.99);
+}
+
+.spin-btn{
+  padding:15px 35px;
+  border:none;
+  border-radius:12px;
+  background:#111;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.spin-btn:hover{
+  transform:scale(1.05);
+  background:#333;
+}
+
+#food-result{
+  font-size:28px;
+  color:#ff6b00;
+}
+
+/* MODAL */
+
+.recipe-modal{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,.7);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+  animation:fadeIn .4s ease;
+}
+
+.modal-content{
+  background:white;
+  width:90%;
+  max-width:600px;
+  padding:40px;
+  border-radius:25px;
+  position:relative;
+  animation:popup .4s ease;
+}
+
+.close-btn{
+  position:absolute;
+  right:25px;
+  top:15px;
+  font-size:35px;
+  cursor:pointer;
+  color:#ff6b00;
+}
+
+.modal-content h2{
+  margin-bottom:20px;
+  color:#ff6b00;
+}
+
+.modal-content p{
+  line-height:1.7;
+  color:#444;
+}
+
+@keyframes popup{
+  from{
+    transform:scale(.5);
+    opacity:0;
+  }
+
+  to{
+    transform:scale(1);
+    opacity:1;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <div class="logo">
+      🍳 Recetas Jessi
+    </div>
+
+    <div class="nav-links">
+      <a href="#">Recetas</a>
+      <a href="#">Videos</a>
+      <a href="#">Preguntas Frecuentes</a>
+      <a href="#">Tienda</a>
+    </div>
+
+    <div class="search-icon">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </div>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <h1>Bienvenido a Recetas Jessi</h1>
+
+      <p>
+        Descubre recetas increíbles, aprende a cocinar
+        y encuentra los mejores utensilios para tu cocina.
+      </p>
+
+      <button>Ver Recetas</button>
+
+    </div>
+
+  </section>
+
+  <!-- RECETAS -->
+
+  <section class="section">
+
+    <h2 class="section-title">
+      Recetas Populares
+    </h2>
+
+    <div class="cards">
+
+      <div class="card">
+
+        <img src="data:image/jpeg;base64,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">
+
+        <div class="card-content">
+
+          <h3>Chuleta Hawaiana</h3>
+
+          <p>
+            Una deliciosa receta con piña, queso y salsa especial.
+          </p>
+
+          <button>Leer Receta</button>
+
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <img src="https://www.recetasnestle.com.ec/sites/default/files/srh_recipes/4e4293857c03d819e4ae51de1e86d66a.jpg">
+
+        <div class="card-content">
+
+          <h3>Hamburguesa Casera</h3>
+
+          <p>
+            Aprende a preparar una hamburguesa jugosa y perfecta.
+          </p>
+
+          <button>Leer Receta</button>
+
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="card-content">
+
+          <h3>Ensalada Fresca</h3>
+
+          <p>
+            Receta saludable y rápida para cualquier momento.
+          </p>
+
+          <button>Leer Receta</button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FAQ -->
+
+  <section class="section">
+
+    <h2 class="section-title">
+      Preguntas Frecuentes
+    </h2>
+
+    <div class="faq">
+
+      <div class="faq-item">
+        <h3>¿Las recetas son gratis?</h3>
+        <p>Sí, todas las recetas del sitio son gratuitas.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>¿Puedo enviar mis recetas?</h3>
+        <p>Muy pronto podrás compartir tus propias recetas.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>¿Venden utensilios?</h3>
+        <p>Sí, próximamente tendremos productos y utensilios de cocina.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <p>
+      © 2026 Recetas Jessi | Diseñado con ❤️
+    </p>
+
+  </footer>
+  <!-- RULETA -->
+
+<section class="section">
+
+  <h2 class="section-title">
+    🎲 ¿No sabes qué cocinar?
+  </h2>
+
+  <div class="roulette-container">
+
+    <div class="roulette" id="roulette">
+      🍕
+    </div>
+
+    <button class="spin-btn" onclick="spinRoulette()">
+      Girar Ruleta
+    </button>
+
+    <h3 id="food-result"></h3>
+
+  </div>
+
+</section>
+
+<!-- MODAL RECETA -->
+
+<div class="recipe-modal" id="recipeModal">
+
+  <div class="modal-content">
+
+    <span class="close-btn" onclick="closeRecipe()">
+      &times;
+    </span>
+
+    <h2 id="recipeTitle"></h2>
+
+    <p id="recipeText"></p>
+
+  </div>
+
+</div>
+<script>
+
+const foods = [
+  "🍔 Hamburguesa",
+  "🍕 Pizza",
+  "🌮 Tacos",
+  "🍝 Pasta",
+  "🥗 Ensalada",
+  "🍗 Pollo",
+  "🥪 Sandwich",
+  "🍳 Huevos",
+  "🌭 Hot Dogs"
+];
+
+function spinRoulette(){
+
+  const roulette = document.getElementById("roulette");
+  const result = document.getElementById("food-result");
+
+  const randomFood =
+  foods[Math.floor(Math.random() * foods.length)];
+
+  const rotation =
+  3600 + Math.floor(Math.random() * 1000);
+
+  roulette.style.transform =
+  `rotate(${rotation}deg)`;
+
+  result.innerHTML = "";
+
+  setTimeout(() => {
+
+    result.innerHTML =
+    `Hoy puedes cocinar: ${randomFood}`;
+
+  },4000);
+
+}
+
+/* RECETAS MODAL */
+
+const recipeButtons =
+document.querySelectorAll(".card button");
+
+const recipes = [
+
+{
+title:"Chuleta Hawaiana",
+text:"Ingredientes: \n- 4 rodajas Chuleta humada. \n- 300 gramos de piña natural, \n- 250 mililitros de crema acida, \n- Lata de chile chipotle,  .\n\nPreparación: Frie las Chuletas asta que esten doradas, corta la piña en cubitos pequeños, en una licuadora coloca la crema con los 2 o tres 3 chipotles y ek adovbo tambine algunos trosos de piña pespues muele hata que todo se mescle y sofrie durante unos minutos despues agrega la piña en cubitos y deja otros minutos a fuego lento por ultimo coloc la chuleta y bañala de la salsa de crema y chipotle. Puedes acompañar con papa fritas y algina pasta fria."
+},
+
+{
+title:"Hamburguesa Casera",
+text:"Ingredientes: Carne molida, pan, queso y verduras.\n\nPreparación: Forma la carne, cocínala y arma la hamburguesa."
+},
+
+{
+title:"Ensalada Fresca",
+text:"Ingredientes: Lechuga, jitomate, pepino y aderezo.\n\nPreparación: Mezcla todo y sirve fría."
+}
+
+];
+
+recipeButtons.forEach((btn,index)=>{
+
+btn.addEventListener("click",()=>{
+
+document.getElementById("recipeModal").style.display="flex";
+
+document.getElementById("recipeTitle").innerText =
+recipes[index].title;
+
+document.getElementById("recipeText").innerText =
+recipes[index].text;
+
+});
+
+});
+
+function closeRecipe(){
+
+document.getElementById("recipeModal").style.display="none";
+
+}
+
+</script>
+
+</body>
+</html>
